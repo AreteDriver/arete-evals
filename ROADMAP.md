@@ -13,8 +13,7 @@ suite evidence work; neither path owns execution or model routing.
 2. B: implement manifest and read-only audit; test malformed/hostile projects;
    reconcile docs; run deterministic self-audit and repeatable CI evidence.
 3. Review A–B evidence and perform the source standard's required manual reviews.
-   Hosted/local publication remains a separate gate through a reviewed PR.
-4. C (CURRENT local candidate): Work Receipts, explicit unknown telemetry,
+4. C (CURRENT): Work Receipts, explicit unknown telemetry,
    bounded integrity states and fixed-verifier dogfooding. Acceptance: schema and
    adversarial tests, installed CLI, full regression checks, receipt byte checks
    and truthful failure recording. See docs/WORK_RECEIPTS.md.
@@ -24,8 +23,8 @@ suite evidence work; neither path owns execution or model routing.
 A–B acceptance: tests without skips, lint/format, both replay suites, safe-input
 fixtures, packaged schema and deterministic self-audit pass; evidence records
 unknowns and no unrelated changes. Full certification is pending human gates.
-Blockers: unpublished local implementation and outstanding manual review.
-Owner: AreteDriver. Review by 2026-11-24 (56-day active-project policy).
+Full certification still requires independent manual review.
+Owner: AreteDriver. Review by 2027-02-10 (56-day active-project policy).
 Pause when no funded/current objective exists; preserve evidence and document
 resume conditions. Archive only with final disposition and successor recorded.
 

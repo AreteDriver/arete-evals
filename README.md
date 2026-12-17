@@ -11,34 +11,9 @@ evidence bundles produced by running them.**
 second suite harness. The read-only project audit is independent of suite execution. This repository owns the cases, expected outcomes, adapters,
 graders, replay fixtures, run manifests, triage, and public evidence.
 
-## Project verification (local candidate)
+**Status · Offline replay available.** In a ten-case baseline, every response passed schema validation and just three passed the full contract. The examples deliberately include bad responses to test the graders. [Compare both sets of recorded results](runs/public/structured-response-integrity-v1-replay/report.md).
 
-Audience: maintainers and agents needing bounded acceptance evidence. Success:
-reproducible checks, explicit unknowns, no claim stronger than its artifacts.
-Canonical repository: `AreteDriver/arete-evals`, branch `main`. Owner: AreteDriver.
-Classification: active. This local implementation is ahead of the hosted main;
-see [baseline](docs/BASELINE.md) and [STATUS](STATUS.md).
-
-```bash
-arete-evals project audit .
-arete-evals project audit . --format json
-```
-
-The deterministic subset returns PASS WITH CONDITIONS when its gates pass;
-full certification and human scoring remain UNKNOWN. It does not execute manifest
-commands or tests. See [audit contract](docs/PROJECT_AUDIT.md),
-[manifest](PROJECT_MANIFEST.yaml), [architecture](ARCHITECTURE.md), and
-[agent guide](AGENTS.md). No orchestration, model routing or worker execution.
-
-## Work receipts (local candidate)
-
-Finalize a schema-validated work record, verify its artifact bytes, and render a
-human-readable account with `arete-evals receipt finalize`, `verify`, and `render`.
-Unknown telemetry stays null. Integrity is separate from work acceptance and human
-approval. The fixed acceptance script emits its own receipt. See
-[Work Receipts](docs/WORK_RECEIPTS.md) for the contract, commands and trust limits.
-
-## 60-second review
+## Run the replay from a checkout
 
 ```bash
 python -m venv .venv
@@ -62,6 +37,32 @@ expects the candidate to satisfy every contract:
 See the review-gated, hashes-only
 [public replay report](runs/public/structured-response-integrity-v1-replay/report.md)
 and its [manifest](runs/public/structured-response-integrity-v1-replay/manifest.json).
+
+## Project verification (candidate features)
+
+Audience: maintainers and agents needing bounded acceptance evidence. Success:
+reproducible checks, explicit unknowns, no claim stronger than its artifacts.
+Canonical repository: `AreteDriver/arete-evals`, branch `main`. Owner: AreteDriver.
+For version-specific limits, see [baseline](docs/BASELINE.md) and [STATUS](STATUS.md).
+
+```bash
+arete-evals project audit .
+arete-evals project audit . --format json
+```
+
+The deterministic subset returns PASS WITH CONDITIONS when its gates pass;
+full certification and human scoring remain UNKNOWN. It does not execute manifest
+commands or tests. See [audit contract](docs/PROJECT_AUDIT.md),
+[manifest](PROJECT_MANIFEST.yaml), [architecture](ARCHITECTURE.md), and
+[agent guide](AGENTS.md). No orchestration, model routing or worker execution.
+
+## Work receipts (candidate features)
+
+Finalize a schema-validated work record, verify its artifact bytes, and render a
+human-readable account with `arete-evals receipt finalize`, `verify`, and `render`.
+Unknown telemetry stays null. Integrity is separate from work acceptance and human
+approval. The fixed acceptance script emits its own receipt. See
+[Work Receipts](docs/WORK_RECEIPTS.md) for the contract, commands and trust limits.
 
 ## What this demonstrates
 

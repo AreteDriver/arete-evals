@@ -59,7 +59,7 @@ This is independent public project work. It demonstrates evaluation practice
 and evidence discipline; it is not presented as employer production ownership,
 an industry benchmark, or a standalone evaluation platform.
 
-## A–B verification foundation (local candidate)
+## A–B verification foundation
 
 CURRENT: schema-validated project manifest, deterministic read-only project audit,
 canonical authority map, annotated claim checks, safe-input checks and regression
@@ -75,7 +75,9 @@ PROPOSED: empirical model-routing evidence after representative task design.
 DEPRECATED: engine-consolidation/heuristic port notes in tools; retained as history.
 UNKNOWN: full project certification, coverage percentage and live model comparison.
 
-GitHub main remains the earlier documentation tree observed at `fad6995`; green
-hosted CI does not verify this local candidate. No paid run or public release is
-claimed. SECURITY.md records existing trusted-runner limitations. Deterministic
+The 2026-12-16 repository review confirmed that GitHub main at `20b287e`
+contains the project audit, Work Receipts, their schemas and the CI verifier.
+The review covered source and documentation alignment. Live comparisons,
+independent certification and release verification remain outstanding.
+SECURITY.md records existing trusted-runner limitations. Deterministic
 audit success does not replace human orientation, semantic review or security review.

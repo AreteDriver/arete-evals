@@ -4,7 +4,7 @@ project:
   purpose: Evidence that AI-generated work satisfies its claimed requirements.
   classification: active
   owner: AreteDriver
-  last_reviewed: '2026-09-29'
+  last_reviewed: '2026-12-16'
   review_after_days: 56
   boundaries:
   - Suite evidence and deterministic project verification within this repository
@@ -59,11 +59,9 @@ execution:
   milestone: 'C: Work Receipts and bounded integrity evidence'
   next_actions:
   - Review A-B evidence and manual certification conditions
-  - Reconcile the unpublished implementation through a reviewed PR
   - Review Work Receipts evidence before broader trust promotion or eval packs
   blockers:
   - Full certification needs independent manual reviews
-  - Local implementation has not been published to main
   acceptance:
   - Existing and new tests pass without skips
   - Both replay suites pass

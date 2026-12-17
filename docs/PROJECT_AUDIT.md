@@ -92,7 +92,7 @@ failure. Do not claim hosted validation until that revision actually runs there.
 
 ## Work Receipts (Milestone C)
 
-The local candidate now implements versioned receipts and bounded integrity
+The repository implements versioned receipts and bounded integrity
 verification. See [WORK_RECEIPTS.md](WORK_RECEIPTS.md) for the single authoritative
 contract. Project audit still does not execute tests or authenticate receipt
 producers. Full certification and semantic/human review remain UNKNOWN.
