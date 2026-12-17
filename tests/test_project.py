@@ -29,6 +29,7 @@ class ProjectTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name).resolve()
         self.manifest = yaml.safe_load((ROOT / "PROJECT_MANIFEST.yaml").read_text())
+        self.manifest["project"]["last_reviewed"] = TODAY.isoformat()
         self.manifest["standard"]["source"] = "STANDARD.md"
         self.write(
             "STANDARD.md",
@@ -167,6 +168,11 @@ class ProjectTests(unittest.TestCase):
         (self.root / "STATUS.md").unlink()
         (self.root / "STATUS.md").mkdir()
         self.assertIn("authority.invalid", self.codes())
+
+    def test_overdue_review_rejected(self):
+        self.manifest["project"]["last_reviewed"] = "2026-08-03"
+        self.save()
+        self.assertIn("review.stale", self.codes())
 
     def test_future_and_invalid_review_dates_rejected(self):
         for day in ["2030-01-01", "2026-02-31"]:

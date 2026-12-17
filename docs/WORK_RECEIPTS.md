@@ -1,6 +1,6 @@
 # Agent Work Receipts v1
 
-Owner: AreteDriver. Reviewed: 2026-10-27. Status: CURRENT local candidate.
+Owner: AreteDriver. Reviewed: 2026-10-27. Status: CURRENT in source.
 
 A receipt records what a producer reports happened during one bounded task. It
 is evidence about a particular run or artifact, never a permanent rating of a

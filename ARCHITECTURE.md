@@ -1,6 +1,6 @@
 # Architecture authority
 
-Owner: AreteDriver. Reviewed: 2026-09-29. Scope: local candidate implementation.
+Owner: AreteDriver. Reviewed: 2026-09-29. Scope: repository implementation.
 <!-- arete:package_version=0.2.0 -->
 <!-- arete:engine_version=0.2.0 -->
 
@@ -50,7 +50,7 @@ Project-folder standard automation is PARTIAL: exact annotated claim checking
 and file evidence cannot establish semantic truth, full safety or human readiness.
 Full certification is UNKNOWN. Read `docs/PROJECT_AUDIT.md` for exact guarantees.
 Legacy artifact schema enforcement and hostile-bundle ingestion are PARTIAL.
-Work Receipts and bounded integrity progression are CURRENT locally. Authenticated
+Work Receipts and bounded integrity progression are CURRENT. Authenticated
 trust promotion, eval packs, worker comparisons and integration contracts remain
 PLANNED in ROADMAP; calibrated judges are PLANNED.
 
