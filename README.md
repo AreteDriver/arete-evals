@@ -64,6 +64,9 @@ Unknown telemetry stays null. Integrity is separate from work acceptance and hum
 approval. The fixed acceptance script emits its own receipt. See
 [Work Receipts](docs/WORK_RECEIPTS.md) for the contract, commands and trust limits.
 
+Try the [offline post-check evidence example](case-studies/post-check-evidence/)
+to see why missing, stale, or unhealthy evidence holds a result.
+
 ## What this demonstrates
 
 - Designing versioned cases whose expected outcomes are executable rather
