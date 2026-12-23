@@ -13,6 +13,16 @@ graders, replay fixtures, run manifests, triage, and public evidence.
 
 **Status · Offline replay available.** In a ten-case baseline, every response passed schema validation and just three passed the full contract. The examples deliberately include bad responses to test the graders. [Compare both sets of recorded results](runs/public/structured-response-integrity-v1-replay/report.md).
 
+## Start here: evaluate recorded results from any project
+
+The structured-response example is the portable starting point. It needs only
+the public checkout and the documented Python dependencies, not a Context
+Hygiene checkout, private Arete infrastructure, credentials, or a live model.
+The example measures whether the grader detects known fixture defects, not
+whether a deployed model improved. For your own project, define the expected
+response contract and compare independently recorded baseline and candidate
+results. Keep the cases, expected outcomes, and evidence under version control.
+
 ## Run the replay from a checkout
 
 ```bash
@@ -159,11 +169,13 @@ review exposed that measurement error.
 Case-specific requirements such as recommendation counts and decision patterns
 come from each versioned case's `expected` object.
 
-The second canonical suite,
+The second canonical replay suite,
 [`deep-analysis-finding-quality@v2`](suites/context-hygiene-deep-analysis.yaml),
-targets the public
-[`AreteDriver/context-hygiene`](https://github.com/AreteDriver/context-hygiene)
-project. It compares that project's deterministic fast analysis with its
+records the historical Context Hygiene case study. The
+[published package](https://pypi.org/project/context-hygiene/) is a reference,
+not proof of equivalence to every source revision. The frozen replay does not
+require the original project's repository. A full live comparison remains
+unqualified and is optional to the portable replay workflow. It compares that project's deterministic fast analysis with its
 Anthropic-backed deep analysis on eight frozen staleness, contradiction,
 deadweight, and compression cases. Four positive cases require exact findings;
 four clean and adversarial near-misses penalize over-reporting. The grader emits
@@ -201,10 +213,13 @@ arete-evals run \
 Live runs reject missing target revisions and placeholder model identifiers.
 Credential values are never written to run records.
 
-### context-hygiene target
+### Historical Context Hygiene target (optional)
 
-Install `context-hygiene` from the exact public commit being evaluated and
-point the suite at that executable:
+This separately scoped research reproduction requires the exact source revision
+being evaluated. If that revision is unavailable, use the frozen replay and
+report the live comparison as not reproduced. Do not substitute a package
+release without establishing equivalence. Where the exact revision is available,
+point the suite at the separately installed executable:
 
 ```bash
 export CONTEXT_HYGIENE_EXECUTABLE=/path/to/pinned/bin/ctx-hygiene
