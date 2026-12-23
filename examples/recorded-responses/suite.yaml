@@ -1,0 +1,48 @@
+project: shipment-demo
+suite: shipment-status
+dataset: dataset
+dataset_version: v1
+mode_default: replay
+replay_fixtures: recorded.yaml
+n_samples: 1
+concurrency: 1
+retry:
+  max_attempts: 2
+  backoff_base: 0.25
+  backoff_max: 1.0
+  jitter: 0.1
+adapter:
+  type: recorded-only
+graders:
+- type: structured_response
+  name: response_contract
+  field: output.response
+variants:
+  baseline:
+    model: recorded-fixture
+    prompt_version: sample-baseline
+    treatment:
+      id: baseline
+      version: '1'
+      kind: baseline
+      config: {}
+  candidate:
+    model: recorded-fixture
+    prompt_version: sample-candidate
+    treatment:
+      id: synthetic-contract-fix
+      version: '1'
+      kind: instructions
+      config:
+        response_contract: decision-rationale-details-v1
+thresholds:
+  guardrails:
+  - metric: contract_pass
+    min: 1.0
+    must_not_decrease: true
+  - metric: no_serialized_json_leak
+    min: 1.0
+  win_metric: contract_pass
+  win_higher_is_better: true
+  win_min_delta: 0.0
+  on_regression: fail

@@ -45,9 +45,16 @@ resume conditions. Archive only with final disposition and successor recorded.
 - [x] Add unit, adapter, integration, immutability, and publication tests.
 - [x] Publish a hashes-only canonical offline replay report.
 
-## Remaining v1 gate: canonical public-project evidence
+## Portable product acceptance (separate from the historical study)
 
-Selected target: public `AreteDriver/context-hygiene`. The baseline is its
+- Verify a fresh public checkout using the documented offline replay path.
+- Confirm both frozen comparisons and their evidence without private targets.
+- Have a new reader adapt the recorded-result example to an unrelated project.
+- Record the result and remaining friction before adding another feature.
+
+## Historical research gate: live evidence still pending
+
+Selected historical target: Context Hygiene. Its baseline is the
 deterministic fast mode and the candidate is its Anthropic-backed deep mode;
 both intentionally run the same target revision.
 
@@ -72,4 +79,4 @@ baseline/candidate result is reproducible, and no claim exceeds that evidence.
 - Automated case harvesting, which must never bypass human approval.
 - Drift/SPC plugins and fleet-wide consolidation.
 
-These are useful only after the first canonical live evidence bundle exists.
+These are deferred until their particular research or product acceptance gates are met. The portable replay user experience is evaluated separately from the historical live comparison.
