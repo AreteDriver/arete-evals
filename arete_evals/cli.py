@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -56,6 +57,11 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--revision")
     run.add_argument("--created-at")
     run.add_argument("--bundle-id")
+    run.add_argument(
+        "--require-pass",
+        action="store_true",
+        help="return nonzero unless the recorded comparison verdict is pass",
+    )
 
     publish = sub.add_parser(
         "publish", help="create a review-gated public derivative of a private bundle"
@@ -156,6 +162,18 @@ def main(argv: list[str] | None = None) -> int:
             bundle_id=args.bundle_id,
         )
     print(bundle)
+    if args.command == "run" and args.require_pass:
+        try:
+            manifest = json.loads((bundle / "manifest.json").read_text())
+        except (OSError, ValueError):
+            print(
+                "Cannot read the evaluation verdict; evidence retained.",
+                file=sys.stderr,
+            )
+            return 1
+        if not isinstance(manifest, dict) or manifest.get("verdict") != "pass":
+            print("Evaluation verdict is not pass; see manifest.json.", file=sys.stderr)
+            return 1
     return 0
 
 

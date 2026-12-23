@@ -39,15 +39,17 @@ arete-evals validate suites/structured-response-integrity.yaml
 bundle=$(arete-evals run \
   --suite suites/structured-response-integrity.yaml \
   --mode replay \
+  --require-pass \
   --out runs/private)
 cat "$bundle/report.md"
 python -c 'import json,sys; from pathlib import Path; m=json.loads((Path(sys.argv[1])/"manifest.json").read_text()); print(m["verdict"]); assert m["verdict"] == "pass"' "$bundle"
 ```
 
-`run` creates an evidence bundle even when the recorded comparison fails. Its
-successful process exit does **not** by itself mean the verdict is `pass`.
-Read the report and use the manifest verdict for any acceptance check. Each run
-creates a new bundle; previous evidence remains unchanged.
+`run --require-pass` exits nonzero unless the comparison verdict is `pass`.
+The evidence bundle is retained even when the verdict fails. Without this flag,
+`run` reports successful evidence generation, not acceptance. Read the report
+and manifest in either mode. Each run creates a new bundle; previous evidence
+remains unchanged.
 
 The canonical offline replay seeds known regressions into the baseline and
 expects the candidate to satisfy every contract:
@@ -68,7 +70,7 @@ shipment-status responses. It has no live endpoint or provider configuration:
 
 ```bash
 arete-evals validate examples/recorded-responses/suite.yaml
-arete-evals run --suite examples/recorded-responses/suite.yaml --mode replay --out runs/private
+arete-evals run --suite examples/recorded-responses/suite.yaml --mode replay --require-pass --out runs/private
 ```
 
 Copy the example directory, edit the two case definitions and their baseline and
