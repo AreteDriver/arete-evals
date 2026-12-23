@@ -62,7 +62,7 @@ class RunExitTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             bundle = Path(directory)
             args = ["run", "--suite", str(STARTER / "suite.yaml"), "--require-pass"]
-            for content in ('{"verdict":"warn"}', '{}', '[]', 'not-json', None):
+            for content in ('{"verdict":"warn"}', "{}", "[]", "not-json", None):
                 with self.subTest(content=content):
                     manifest = bundle / "manifest.json"
                     if content is None:
