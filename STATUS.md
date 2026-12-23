@@ -13,7 +13,7 @@
 | Versioned cases | 18 |
 | Automated tests | See generated acceptance evidence; baseline 30 tests was verified before A–B changes |
 | Canonical replay | Both suites pass their frozen replay comparisons |
-| Public-project target | `AreteDriver/context-hygiene` selected and fast arm smoke-tested |
+| Historical target | Context Hygiene selected and fast arm smoke-tested |
 | Live public-project run | Full fast/deep comparison not yet executed |
 
 ## Working now
@@ -46,12 +46,18 @@
 - The historical BenchGoblins record contains truncated output prefixes and
   incomplete provenance. It is excluded from canonical v1 claims.
 
-## Definition of v1 complete
+## Separate acceptance gates
 
-V1 becomes complete when the committed `context-hygiene` suite is run against
-one exact public target revision with its frozen fast and deep treatments,
-complete private outputs, a reviewed public derivative, an approved spend
-ceiling, and a second-person blinded review of a sample.
+Portable product acceptance concerns a fresh public checkout, independently
+reproduced frozen comparisons, and a documented path for a reader to bring
+recorded results from another project. No Context Hygiene checkout, private
+service, or model credential should be required for that path. A new reader
+usability trial remains to be independently verified.
+
+The original live Context Hygiene research gate remains incomplete. It requires
+the same exact target revision, frozen treatments, complete evidence and
+independent review. Preserve the existing records; do not relabel an offline
+replay or a different target as a completed live comparison.
 
 ## Scope
 
