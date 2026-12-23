@@ -80,6 +80,13 @@ report and verdict; the starter should improve from 1/2 to 2/2 contract passes.
 This verifies the recorded response contract, not shipment accuracy or a live
 model. A failing candidate should remain visible as a failed verdict.
 
+### Compare coding clients and models
+
+The [cross-client replay example](examples/cross-client-replay/) shows how to
+grade manually recorded responses from different clients with a frozen reference
+and the same deterministic contract. The bundled variants are synthetic; no
+live Claude Code, Codex, Copilot, or provider qualification is implied.
+
 ## Project verification (candidate features)
 
 Audience: maintainers and agents needing bounded acceptance evidence. Success:
