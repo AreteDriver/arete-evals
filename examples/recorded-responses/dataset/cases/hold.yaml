@@ -1,0 +1,5 @@
+id: hold
+input:
+  query: Should the synthetic order wait for packing?
+expected:
+  rationale_min_chars: 20

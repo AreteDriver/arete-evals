@@ -1,0 +1,18 @@
+ready:
+  baseline:
+    response:
+      decision: Ready
+      rationale: '{"recommendations":["ready"],"summary":"The parcel is packed"}'
+  candidate:
+    response:
+      decision: Ready
+      rationale: The parcel is packed and the pickup label is confirmed.
+hold:
+  baseline:
+    response:
+      decision: Hold
+      rationale: The parcel is awaiting packaging; no handoff has been recorded.
+  candidate:
+    response:
+      decision: Hold
+      rationale: The parcel is awaiting packaging; no handoff has been recorded.

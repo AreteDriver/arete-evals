@@ -1,0 +1,5 @@
+id: ready
+input:
+  query: Is the synthetic order ready for pickup?
+expected:
+  rationale_min_chars: 20

@@ -25,16 +25,29 @@ results. Keep the cases, expected outcomes, and evidence under version control.
 
 ## Run the replay from a checkout
 
+Use Git and Python 3.11 or newer. The initial installation needs access to the
+public package index; the replay itself does not need network or model access.
+
 ```bash
-python -m venv .venv
+git clone https://github.com/AreteDriver/arete-evals.git
+cd arete-evals
+python3 -m venv .venv
 source .venv/bin/activate
-pip install -e .
+python -m pip install -e .
 
 arete-evals validate suites/structured-response-integrity.yaml
-arete-evals run \
+bundle=$(arete-evals run \
   --suite suites/structured-response-integrity.yaml \
-  --out runs/private
+  --mode replay \
+  --out runs/private)
+cat "$bundle/report.md"
+python -c 'import json,sys; from pathlib import Path; m=json.loads((Path(sys.argv[1])/"manifest.json").read_text()); print(m["verdict"]); assert m["verdict"] == "pass"' "$bundle"
 ```
+
+`run` creates an evidence bundle even when the recorded comparison fails. Its
+successful process exit does **not** by itself mean the verdict is `pass`.
+Read the report and use the manifest verdict for any acceptance check. Each run
+creates a new bundle; previous evidence remains unchanged.
 
 The canonical offline replay seeds known regressions into the baseline and
 expects the candidate to satisfy every contract:
@@ -47,6 +60,23 @@ expects the candidate to satisfy every contract:
 See the review-gated, hashes-only
 [public replay report](runs/public/structured-response-integrity-v1-replay/report.md)
 and its [manifest](runs/public/structured-response-integrity-v1-replay/manifest.json).
+
+### Bring your own recorded responses
+
+The [two-case starter example](examples/recorded-responses/) uses synthetic
+shipment-status responses. It has no live endpoint or provider configuration:
+
+```bash
+arete-evals validate examples/recorded-responses/suite.yaml
+arete-evals run --suite examples/recorded-responses/suite.yaml --mode replay --out runs/private
+```
+
+Copy the example directory, edit the two case definitions and their baseline and
+candidate response records, and replay again. Keep matching case IDs and use
+explicitly synthetic or authorized recorded data. Inspect the printed bundle's
+report and verdict; the starter should improve from 1/2 to 2/2 contract passes.
+This verifies the recorded response contract, not shipment accuracy or a live
+model. A failing candidate should remain visible as a failed verdict.
 
 ## Project verification (candidate features)
 
