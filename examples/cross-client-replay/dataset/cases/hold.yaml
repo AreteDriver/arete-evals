@@ -1,0 +1,9 @@
+id: hold
+input:
+  query: |
+    Use only these synthetic facts. A parcel is unpacked and has no pickup label.
+    Return only a JSON object with a decision of "Ready" or "Hold" and a
+    plain-language rationale of at least 20 characters.
+expected:
+  decision_pattern: '^Hold$'
+  rationale_min_chars: 20

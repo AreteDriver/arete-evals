@@ -1,0 +1,60 @@
+project: cross-client-demo
+suite: common-response-contract
+dataset: dataset
+dataset_version: v1
+mode_default: replay
+replay_fixtures: recorded.yaml
+n_samples: 1
+concurrency: 1
+adapter:
+  type: recorded-only
+graders:
+- type: structured_response
+  name: response_contract
+  field: output.response
+variants:
+  reference:
+    model: recorded-fixture
+    prompt_version: common-parcel-v1
+    treatment:
+      id: reference
+      version: '1'
+      kind: baseline
+      config:
+        provenance: synthetic_reference
+  synthetic_a:
+    model: recorded-fixture
+    prompt_version: common-parcel-v1
+    treatment:
+      id: synthetic-a
+      version: '1'
+      kind: baseline
+      config:
+        provenance: synthetic_fixture
+  synthetic_b:
+    model: recorded-fixture
+    prompt_version: common-parcel-v1
+    treatment:
+      id: synthetic-b
+      version: '1'
+      kind: baseline
+      config:
+        provenance: synthetic_fixture
+  synthetic_c:
+    model: recorded-fixture
+    prompt_version: common-parcel-v1
+    treatment:
+      id: synthetic-c
+      version: '1'
+      kind: baseline
+      config:
+        provenance: synthetic_fixture
+thresholds:
+  guardrails:
+  - metric: contract_pass
+    min: 1.0
+    must_not_decrease: true
+  win_metric: contract_pass
+  win_higher_is_better: true
+  win_min_delta: 0.0
+  on_regression: fail

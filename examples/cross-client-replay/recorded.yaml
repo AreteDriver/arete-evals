@@ -1,0 +1,18 @@
+ready:
+  reference:
+    response: '{"decision":"Ready","rationale":"The parcel is packed and the label is confirmed."}'
+  synthetic_a:
+    response: '{"decision":"Ready","rationale":"Packing and labeling are complete and pickup is scheduled."}'
+  synthetic_b:
+    response: '{"decision":"Ready","rationale":"Packing and labeling are complete and pickup is scheduled."}'
+  synthetic_c:
+    response: 'Ready. The parcel is fully prepared for its handoff.'
+hold:
+  reference:
+    response: '{"decision":"Hold","rationale":"Packaging and the pickup label are still missing."}'
+  synthetic_a:
+    response: '{"decision":"Hold","rationale":"The parcel requires packing and a label before pickup."}'
+  synthetic_b:
+    response: '{"decision":"Ready","rationale":"The parcel can be collected despite its missing label."}'
+  synthetic_c:
+    response: '{"decision":"Hold","rationale":"Packaging and the pickup label are still missing."}'
