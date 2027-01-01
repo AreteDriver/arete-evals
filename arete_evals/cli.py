@@ -132,6 +132,7 @@ def main(argv: list[str] | None = None) -> int:
 
     from arete_evals import plugin as plugin  # noqa: F401
     from arete_evals.bundles import create_bundle
+    from arete_evals.comparison_integrity import ComparisonIntegrityError
     from arete_evals.publication import publish_bundle
     from arete_evals.validation import validate_suite
 
@@ -151,16 +152,20 @@ def main(argv: list[str] | None = None) -> int:
             published_at=args.published_at,
         )
     else:
-        bundle = create_bundle(
-            suite_path=args.suite,
-            output_root=args.out,
-            baseline_name=args.baseline,
-            candidate_name=args.candidate,
-            mode=args.mode,
-            revision=args.revision,
-            created_at=args.created_at,
-            bundle_id=args.bundle_id,
-        )
+        try:
+            bundle = create_bundle(
+                suite_path=args.suite,
+                output_root=args.out,
+                baseline_name=args.baseline,
+                candidate_name=args.candidate,
+                mode=args.mode,
+                revision=args.revision,
+                created_at=args.created_at,
+                bundle_id=args.bundle_id,
+            )
+        except ComparisonIntegrityError as exc:
+            print(f"Incomparable evaluation: {exc}", file=sys.stderr)
+            return 2
     print(bundle)
     if args.command == "run" and args.require_pass:
         try:

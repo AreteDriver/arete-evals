@@ -12,6 +12,10 @@ from typing import Any
 import evalcore
 from evalcore import compare, report
 
+from arete_evals.comparison_integrity import (
+    ComparisonIntegrityError,
+    validate_comparison_inputs,
+)
 from arete_evals.validation import treatment_fingerprint, validate_suite
 
 
@@ -74,6 +78,12 @@ def create_bundle(
         raise ValueError("live runs require --revision for target provenance")
     validation = validate_suite(suite_path)
     suite = evalcore.load_suite(suite_path)
+    frozen_cases = evalcore.load_cases(suite.dataset)
+    if (
+        suite.suite_hash != validation["suite_hash"]
+        or evalcore.loader.dataset_hash(frozen_cases) != validation["dataset_hash"]
+    ):
+        raise ComparisonIntegrityError("Suite or dataset changed after validation")
     if mode != "replay":
         placeholders = {"recorded-fixture", "target-configured", "unknown"}
         for name in (baseline_name, candidate_name):
@@ -96,6 +106,16 @@ def create_bundle(
         mode=mode,
         revision=revision,
         created_at=timestamp,
+    )
+    validate_comparison_inputs(
+        baseline,
+        candidate,
+        cases=frozen_cases,
+        suite_hash=validation["suite_hash"],
+        dataset_hash=validation["dataset_hash"],
+        n_samples=suite.n_samples,
+        variants=(baseline_name, candidate_name),
+        thresholds=suite.thresholds,
     )
     comparison = compare.compare(
         baseline.scorecard, candidate.scorecard, suite.thresholds
