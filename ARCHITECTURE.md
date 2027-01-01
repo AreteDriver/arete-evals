@@ -85,6 +85,7 @@ verdict, Arete Evals verifies actual baseline and candidate case/sample records
 against the initially validated dataset and suite digests. Missing or duplicated
 records, changed case definitions, errored outputs, or missing/nonfinite required
 metrics make the runs incomparable, rather than improving or lowering their score.
-Required per-case mean metrics must cover the declared samples. Invalid runs fail
+Required per-case mean metrics must cover each declared sample exactly once and
+agree with the actual per-case scores. Invalid runs fail
 closed before an evidence bundle is created. This check is local and deterministic;
 it does not send output to an external service.

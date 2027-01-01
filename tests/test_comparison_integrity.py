@@ -82,6 +82,21 @@ class ComparisonIntegrityTests(unittest.TestCase):
             "nonfinite",
         )
 
+    def test_balanced_omission_and_duplicate_score_rejected(self) -> None:
+        def mutate(run):
+            first, second = run.results[:2]
+            score = next(s for s in first.scores if s.metric == "contract_pass")
+            first.scores.append(score)
+            second.scores = [s for s in second.scores if s.metric != "contract_pass"]
+
+        self.assert_rejected(mutate, "missing, duplicate or invalid case scores")
+
+    def test_scorecard_must_match_case_scores(self) -> None:
+        self.assert_rejected(
+            lambda r: setattr(r.scorecard.metrics["contract_pass"], "value", 0.9),
+            "disagrees with case scores",
+        )
+
     def test_reordered_case_results_preserve_comparability(self) -> None:
         candidate = self.candidate.model_copy(deep=True)
         candidate.results.reverse()

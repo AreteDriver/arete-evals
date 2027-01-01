@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import statistics
 from typing import Any
 
 from evalcore import models
@@ -90,7 +91,29 @@ def validate_comparison_inputs(
                 raise ComparisonIntegrityError(
                     "Comparison required metric missing or nonfinite"
                 )
-            if metric.kind == "mean" and metric.n != len(expected):
-                raise ComparisonIntegrityError(
-                    "Comparison required metric has incomplete coverage"
-                )
+            if metric.kind == "mean":
+                if metric.n != len(expected):
+                    raise ComparisonIntegrityError(
+                        "Comparison required metric has incomplete coverage"
+                    )
+                values = []
+                for result in run.results:
+                    scores = [
+                        score.value for score in result.scores if score.metric == name
+                    ]
+                    if (
+                        len(scores) != 1
+                        or scores[0] is None
+                        or not math.isfinite(scores[0])
+                    ):
+                        raise ComparisonIntegrityError(
+                            "Comparison required metric has missing, duplicate "
+                            "or invalid case scores"
+                        )
+                    values.append(scores[0])
+                if not math.isclose(
+                    statistics.fmean(values), metric.value, rel_tol=1e-9, abs_tol=1e-12
+                ):
+                    raise ComparisonIntegrityError(
+                        "Comparison required metric disagrees with case scores"
+                    )
