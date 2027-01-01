@@ -10,6 +10,10 @@ from evalcore import models
 from arete_evals.validation import canonical_sha256
 
 
+class ComparisonIntegrityError(ValueError):
+    """The measurement cannot support an evaluation verdict."""
+
+
 def _case_identity(case: models.Case) -> str:
     return canonical_sha256(case.model_dump(mode="json"))
 
@@ -37,7 +41,9 @@ def validate_comparison_inputs(
         or n_samples < 1
         or any(not case_id.strip() for case_id in identities)
     ):
-        raise ValueError("Comparison requires unique nonempty frozen cases and samples")
+        raise ComparisonIntegrityError(
+            "Comparison requires unique nonempty frozen cases and samples"
+        )
     required = {rule["metric"] for rule in thresholds.get("guardrails", [])}
     if thresholds.get("win_metric"):
         required.add(thresholds["win_metric"])
@@ -53,19 +59,27 @@ def validate_comparison_inputs(
             or card.n_cases != len(cases)
             or card.n_samples != n_samples
         ):
-            raise ValueError("Comparison run provenance or declared coverage mismatch")
+            raise ComparisonIntegrityError(
+                "Comparison run provenance or declared coverage mismatch"
+            )
         seen: set[tuple[str, int]] = set()
         for result in run.results:
             key = (result.case.id, result.sample_idx)
             if key not in expected or key in seen or result.variant_name != variant:
-                raise ValueError("Comparison has duplicate or unexpected case/sample")
+                raise ComparisonIntegrityError(
+                    "Comparison has duplicate or unexpected case/sample"
+                )
             seen.add(key)
             if _case_identity(result.case) != identities[result.case.id]:
-                raise ValueError("Comparison case definition changed")
+                raise ComparisonIntegrityError("Comparison case definition changed")
             if result.output.error is not None:
-                raise ValueError("Comparison contains errored outputs; rerun required")
+                raise ComparisonIntegrityError(
+                    "Comparison contains errored outputs; rerun required"
+                )
         if seen != expected:
-            raise ValueError("Comparison has incomplete case/sample coverage")
+            raise ComparisonIntegrityError(
+                "Comparison has incomplete case/sample coverage"
+            )
         for name in required:
             metric = card.metrics.get(name)
             if (
@@ -73,6 +87,10 @@ def validate_comparison_inputs(
                 or metric.value is None
                 or not math.isfinite(metric.value)
             ):
-                raise ValueError("Comparison required metric missing or nonfinite")
+                raise ComparisonIntegrityError(
+                    "Comparison required metric missing or nonfinite"
+                )
             if metric.kind == "mean" and metric.n != len(expected):
-                raise ValueError("Comparison required metric has incomplete coverage")
+                raise ComparisonIntegrityError(
+                    "Comparison required metric has incomplete coverage"
+                )
